@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <title>菁优网组卷格式化 - Bookmarklet安装</title>
+    <style>
+        body { font-family: "Microsoft YaHei", sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #333; line-height: 1.8; }
+        h1 { color: #1a73e8; border-bottom: 2px solid #1a73e8; padding-bottom: 10px; }
+        h2 { color: #333; margin-top: 30px; }
+        .bookmarklet-link {
+            display: inline-block; background: #1a73e8; color: #fff; padding: 14px 28px;
+            border-radius: 8px; text-decoration: none; font-size: 18px; font-weight: bold;
+            margin: 20px 0; box-shadow: 0 2px 8px rgba(26,115,232,0.3);
+            transition: background 0.2s;
+        }
+        .bookmarklet-link:hover { background: #1557b0; }
+        .step { background: #f8f9fa; border-left: 4px solid #1a73e8; padding: 12px 16px; margin: 10px 0; }
+        .step-num { font-weight: bold; color: #1a73e8; margin-right: 8px; }
+        code { background: #f1f3f4; padding: 2px 6px; border-radius: 3px; font-size: 14px; }
+        pre { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 6px; padding: 16px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+        .warn { background: #fff3e0; border-left: 4px solid #ff9800; padding: 12px 16px; margin: 15px 0; }
+        .compare { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        .compare th, .compare td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+        .compare th { background: #f5f5f5; }
+    </style>
+</head>
+<body>
+    <h1>菁优网组卷格式化 Bookmarklet</h1>
+
+    <p>在菁优网组卷页面一键提取试卷核心内容, 在新窗口中生成干净试卷, 直接打印。</p>
+
+    <div style="text-align:center; margin: 30px 0;">
+        <a class="bookmarklet-link" href="javascript:(function() { var core = document.querySelector(&#x27;div.fleft &gt; div.fleft.bg-fff.pt15&#x27;); if (!core) { alert(&quot;未找到试卷核心内容, 请确认当前页面是菁优网组卷页面&quot;); return; } var clone = core.cloneNode(true); var cleanupSelectors = [ &quot;div.fieldtip&quot;, &quot;div.fieldtip-left&quot;, &quot;div.fieldtip-right&quot;, &quot;div.questypescore&quot;, &quot;div.part-control&quot;, &quot;#isAnswer&quot;, &quot;div.tab-ctrl&quot;, &quot;#otherDetail&quot;, &quot;div.echarts-box&quot;, &quot;div.export-btn&quot; ]; cleanupSelectors.forEach(function(sel) { clone.querySelectorAll(sel).forEach(function(el) { el.remove(); }); }); clone.querySelectorAll(&quot;label.s.sh&quot;).forEach(function(el) { el.classList.remove(&quot;s&quot;, &quot;sh&quot;); }); var styleLinks = []; document.querySelectorAll(&#x27;link[rel=&quot;stylesheet&quot;]&#x27;).forEach(function(link) { styleLinks.push(link.outerHTML); }); var styleTags = []; document.querySelectorAll(&#x27;style&#x27;).forEach(function(s) { styleTags.push(s.outerHTML); }); var title = document.title || &quot;试卷&quot;; var w = window.open(&quot;&quot;, &quot;_blank&quot;); w.document.write(&#x27;&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&#x27; + &#x27;&lt;meta charset=&quot;utf-8&quot;&gt;&#x27; + &#x27;&lt;title&gt;&#x27; + title + &#x27;&lt;/title&gt;&#x27; + styleLinks.join(&quot;\n&quot;) + styleTags.join(&quot;\n&quot;) + &#x27;&lt;style&gt;&#x27; + &#x27;body { background: #fff; margin: 20px; }&#x27; + &#x27;@media print { body { margin: 0; } }&#x27; + &#x27;&lt;/style&gt;&#x27; + &#x27;&lt;/head&gt;&lt;body&gt;&#x27; + clone.innerHTML + &#x27;&lt;/body&gt;&lt;/html&gt;&#x27;); w.document.close(); w.onload = function() { setTimeout(function() { w.print(); }, 500); }; })();">菁优组卷净化</a>
+    </div>
+
+    <h2>安装方法</h2>
+
+    <div class="step"><span class="step-num">1.</span> 确保浏览器<b>书签栏</b>已显示（Chrome按 <code>Ctrl+Shift+B</code> 显示）</div>
+    <div class="step"><span class="step-num">2.</span> 将上方蓝色按钮<b>拖拽</b>到书签栏</div>
+    <div class="step"><span class="step-num">3.</span> 完成！</div>
+
+    <h2>使用方法</h2>
+
+    <div class="step"><span class="step-num">1.</span> 打开菁优网组卷页面（如 <code>https://www.jyeoo.com/math/paper/make</code>）</div>
+    <div class="step"><span class="step-num">2.</span> 点击书签栏的 <b>菁优组卷净化</b></div>
+    <div class="step"><span class="step-num">3.</span> 自动在新窗口中打开干净试卷, 弹出打印对话框</div>
+
+    <div class="warn">
+        <b>注意：</b>Bookmarklet 只能在网页上运行，不能在新标签页或本地文件上运行。
+        如果点击后没反应，请确认当前页面是菁优网组卷页面。
+        如果弹窗被拦截，请允许本站弹出窗口。
+    </div>
+
+    <h2>工作原理</h2>
+    <table class="compare">
+        <tr><th>步骤</th><th>说明</th></tr>
+        <tr><td>1. 定位核心</td><td>用CSS选择器 <code>div.fleft > div.fleft.bg-fff.pt15</code> 定位试卷核心DOM</td></tr>
+        <tr><td>2. 克隆内容</td><td>克隆核心DOM, 不影响原页面</td></tr>
+        <tr><td>3. 清理交互</td><td>删除克隆内容中的fieldtip/答案按钮等交互元素</td></tr>
+        <tr><td>4. 清除答案</td><td>移除正确答案的 <code>label.s.sh</code> 高亮样式</td></tr>
+        <tr><td>5. 携带样式</td><td>收集原页面所有CSS链接和内联样式, 保证公式/排版正确</td></tr>
+        <tr><td>6. 新窗口渲染</td><td>在新窗口中写入核心内容+样式, 自动弹出打印对话框</td></tr>
+    </table>
+
+    <h2>核心优势</h2>
+    <ul>
+        <li><b>公式零风险</b> — 数学公式由原页面JS已渲染完成, 新窗口保持原样, 无需逆向任何渲染逻辑</li>
+        <li><b>样式完整</b> — 自动携带原页面所有CSS, 排版与原页面一致</li>
+        <li><b>原页面不受影响</b> — 克隆DOM操作, 原页面可继续使用</li>
+        <li><b>代码极简</b> — 不需要枚举"要删除什么", 只需知道"要提取什么"</li>
+    </ul>
+
+    <h2>Bookmarklet 源码</h2>
+    <pre>(function() {
+  // 1. 用CSS选择器定位试卷核心内容
+  var core = document.querySelector(&#x27;div.fleft &gt; div.fleft.bg-fff.pt15&#x27;);
+
+  if (!core) {
+    alert(&quot;未找到试卷核心内容, 请确认当前页面是菁优网组卷页面&quot;);
+    return;
+  }
+
+  // 2. 克隆核心内容(不影响原页面)
+  var clone = core.cloneNode(true);
+
+  // 3. 清理克隆内容中的交互元素
+  var cleanupSelectors = [
+    &quot;div.fieldtip&quot;,
+    &quot;div.fieldtip-left&quot;,
+    &quot;div.fieldtip-right&quot;,
+    &quot;div.questypescore&quot;,
+    &quot;div.part-control&quot;,
+    &quot;#isAnswer&quot;,
+    &quot;div.tab-ctrl&quot;,
+    &quot;#otherDetail&quot;,
+    &quot;div.echarts-box&quot;,
+    &quot;div.export-btn&quot;
+  ];
+  cleanupSelectors.forEach(function(sel) {
+    clone.querySelectorAll(sel).forEach(function(el) { el.remove(); });
+  });
+
+  // 4. 清除答案高亮
+  clone.querySelectorAll(&quot;label.s.sh&quot;).forEach(function(el) {
+    el.classList.remove(&quot;s&quot;, &quot;sh&quot;);
+  });
+
+  // 5. 收集原页面的所有样式表链接
+  var styleLinks = [];
+  document.querySelectorAll(&#x27;link[rel=&quot;stylesheet&quot;]&#x27;).forEach(function(link) {
+    styleLinks.push(link.outerHTML);
+  });
+  // 收集内联style标签
+  var styleTags = [];
+  document.querySelectorAll(&#x27;style&#x27;).forEach(function(s) {
+    styleTags.push(s.outerHTML);
+  });
+
+  // 6. 提取试卷标题
+  var title = document.title || &quot;试卷&quot;;
+
+  // 7. 在新窗口中渲染
+  var w = window.open(&quot;&quot;, &quot;_blank&quot;);
+  w.document.write(&#x27;&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&#x27;
+    + &#x27;&lt;meta charset=&quot;utf-8&quot;&gt;&#x27;
+    + &#x27;&lt;title&gt;&#x27; + title + &#x27;&lt;/title&gt;&#x27;
+    + styleLinks.join(&quot;\n&quot;)
+    + styleTags.join(&quot;\n&quot;)
+    + &#x27;&lt;style&gt;&#x27;
+    + &#x27;body { background: #fff; margin: 20px; }&#x27;
+    + &#x27;@media print { body { margin: 0; } }&#x27;
+    + &#x27;&lt;/style&gt;&#x27;
+    + &#x27;&lt;/head&gt;&lt;body&gt;&#x27;
+    + clone.innerHTML
+    + &#x27;&lt;/body&gt;&lt;/html&gt;&#x27;);
+  w.document.close();
+
+  // 8. 等待样式加载后打印
+  w.onload = function() {
+    setTimeout(function() { w.print(); }, 500);
+  };
+})();</pre>
+
+</body>
+</html>
